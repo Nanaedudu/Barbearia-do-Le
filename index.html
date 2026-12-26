@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Sistema de gestão da Barbearia do Le">
+
+    <meta name="author" content="Natalia Fumero da Silva">
+
+    <title>Barbearia do Le | Sistema de Gestão</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <span class="logo-icon">✂</span>
+
+            <h2>BARBEARIA DO LE</h2>
+
+            <p>Sistema de Gestão</p>
+
+        </div>
+
+        <nav aria-label="Menu principal">
+
+            <button class="nav-item active" data-page="dashboard">Dashboard</button>
+
+            <button class="nav-item" data-page="agenda">Agendamentos</button>
+
+            <button class="nav-item" data-page="clientes">Clientes</button>
+
+            <button class="nav-item" data-page="servicos">Serviços</button>
+
+            <button class="nav-item" data-page="financeiro">Financeiro</button>
+
+            <button class="nav-item" data-page="relatorios">Relatórios</button>
+
+            <button class="nav-item" data-page="configuracoes">Configurações</button>
+
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <h1 id="page-title">Dashboard</h1>
+
+                <p id="current-date"></p>
+
+            </div>
+
+            <div class="profile">
+
+                <span>Administrador</span>
+
+            </div>
+
+        </header>
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome">
+
+                <h2>Bem-vindo à Barbearia do Le!</h2>
+
+                <p>Acompanhe os resultados do seu negócio.</p>
+
+            </div>
+
+            <div class="cards">
+
+                <article class="card">
+
+                    <h3>Receitas</h3>
+
+                    <strong id="total-receitas">R$ 0,00</strong>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Despesas</h3>
+
+                    <strong id="total-despesas">R$ 0,00</strong>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Saldo atual</h3>
+
+                    <strong id="saldo">R$ 0,00</strong>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Atendimentos</h3>
+
+                    <strong id="total-atendimentos">0</strong>
+
+                </article>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Faturamento semanal</h2>
+
+                <div id="grafico-faturamento"></div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Próximos agendamentos</h2>
+
+                <div id="proximos-agendamentos"></div>
+
+            </div>
+
+        </section>
+
+        <section id="agenda" class="page" hidden></section>
+
+        <section id="clientes" class="page" hidden></section>
+
+        <section id="servicos" class="page" hidden></section>
+
+        <section id="financeiro" class="page" hidden></section>
+
+        <section id="relatorios" class="page" hidden></section>
+
+        <section id="configuracoes" class="page" hidden></section>
+
+        <footer>
+
+            <p>Barbearia do Le — Projeto Integrador</p>
+
+            <p>Desenvolvimento: Natalia Fumero da Silva</p>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
