@@ -918,3 +918,215 @@ $("current-date").textContent =
     });
 
 abrirPagina("dashboard");
+// BASE DE DADOS FICTICIOS PARA DEMONSTRACAO
+
+function carregarDemonstracao() {
+
+    const possuiDados = Object.values(dados)
+        .some(lista => lista.length > 0);
+
+    if (possuiDados) {
+        alert("Já existem registros. Os dados atuais serão preservados.");
+        return;
+    }
+
+    function dataPassada(dias) {
+        const data = new Date();
+        data.setDate(Math.max(1, data.getDate() - dias));
+        return hoje(data);
+    }
+
+    function dataFutura(dias) {
+        const data = new Date();
+        data.setDate(data.getDate() + dias);
+        return hoje(data);
+    }
+
+    // CLIENTES FICTICIOS
+
+    dados.clientes = [
+        { id: "c1", nome: "Lucas Almeida",
+          telefone: "(11) 00000-0001" },
+
+        { id: "c2", nome: "Matheus Oliveira",
+          telefone: "(11) 00000-0002" },
+
+        { id: "c3", nome: "Rafael Santos",
+          telefone: "(11) 00000-0003" },
+
+        { id: "c4", nome: "Gabriel Souza",
+          telefone: "(11) 00000-0004" },
+
+        { id: "c5", nome: "Pedro Costa",
+          telefone: "(11) 00000-0005" },
+
+        { id: "c6", nome: "Bruno Martins",
+          telefone: "(11) 00000-0006" }
+    ];
+
+    // SERVICOS FICTICIOS
+
+    dados.servicos = [
+        { id: "s1", nome: "Corte masculino",
+          valor: 40, duracao: 30 },
+
+        { id: "s2", nome: "Barba",
+          valor: 30, duracao: 20 },
+
+        { id: "s3", nome: "Corte + barba",
+          valor: 65, duracao: 50 },
+
+        { id: "s4", nome: "Sobrancelha",
+          valor: 15, duracao: 10 }
+    ];
+
+    // CRIACAO DOS ATENDIMENTOS
+
+    function atendimento(id, clienteId, servicoId,
+        data, hora, status, forma = "") {
+
+        const cliente = dados.clientes.find(
+            c => c.id === clienteId
+        );
+
+        const servico = dados.servicos.find(
+            s => s.id === servicoId
+        );
+
+        return {
+            id,
+            clienteId,
+            servicoId,
+            cliente: cliente.nome,
+            servico: servico.nome,
+            valor: servico.valor,
+            duracao: servico.duracao,
+            data,
+            hora,
+            status,
+            forma,
+            ...(status === "Concluído"
+                ? { dataPagamento: data } : {})
+        };
+    }
+
+    dados.agenda = [
+
+        atendimento("a1", "c1", "s1",
+            dataPassada(6), "09:00", "Concluído", "Pix"),
+
+        atendimento("a2", "c2", "s3",
+            dataPassada(5), "10:00", "Concluído", "Crédito"),
+
+        atendimento("a3", "c3", "s2",
+            dataPassada(4), "11:00", "Concluído", "Pix"),
+
+        atendimento("a4", "c4", "s1",
+            dataPassada(3), "12:00", "Concluído", "Dinheiro"),
+
+        atendimento("a5", "c5", "s3",
+            dataPassada(2), "13:00", "Concluído", "Débito"),
+
+        atendimento("a6", "c6", "s4",
+            dataPassada(2), "14:00", "Concluído", "Pix"),
+
+        atendimento("a7", "c2", "s1",
+            dataPassada(1), "15:00", "Concluído", "Dinheiro"),
+
+        atendimento("a8", "c3", "s3",
+            dataPassada(1), "16:00", "Concluído", "Pix"),
+
+        atendimento("a9", "c4", "s1",
+            dataFutura(1), "10:00", "Agendado"),
+
+        atendimento("a10", "c5", "s3",
+            dataFutura(1), "11:00", "Agendado"),
+
+        atendimento("a11", "c6", "s2",
+            dataFutura(2), "14:00", "Agendado")
+    ];
+
+    // MOVIMENTACOES FINANCEIRAS FICTICIAS
+
+    dados.financeiro = [
+
+        {
+            id: "f1",
+            descricao: "Compra de produtos",
+            tipo: "Despesa",
+            valor: 80,
+            data: dataPassada(5),
+            forma: "Pix"
+        },
+
+        {
+            id: "f2",
+            descricao: "Materiais descartáveis",
+            tipo: "Despesa",
+            valor: 45,
+            data: dataPassada(3),
+            forma: "Débito"
+        },
+
+        {
+            id: "f3",
+            descricao: "Produtos de limpeza",
+            tipo: "Despesa",
+            valor: 35,
+            data: dataPassada(1),
+            forma: "Dinheiro"
+        },
+
+        {
+            id: "f4",
+            descricao: "Venda de pomada modeladora",
+            tipo: "Receita",
+            valor: 25,
+            data: dataPassada(1),
+            forma: "Pix"
+        }
+    ];
+
+    salvar();
+}
+
+// CARREGAMENTO AUTOMATICO NO PRIMEIRO ACESSO
+
+try {
+    if (!localStorage.getItem(CHAVE)) {
+        carregarDemonstracao();
+    }
+} catch (erro) {
+    console.warn("Armazenamento indisponível.", erro);
+}
+
+// BOTAO PARA CARREGAR DADOS DE DEMONSTRACAO
+
+const configuracoesOriginais = paginas.configuracoes;
+
+paginas.configuracoes = function () {
+
+    configuracoesOriginais();
+
+    $("configuracoes").insertAdjacentHTML("beforeend", `
+        <div class="panel">
+            <h2>Dados de demonstração</h2>
+            <p>Carregue registros fictícios para testar o sistema.</p>
+            <br>
+            <button class="btn-primary" id="carregar-demo">
+                Carregar dados fictícios
+            </button>
+        </div>
+    `);
+
+    $("carregar-demo").onclick = carregarDemonstracao;
+};
+
+// IDENTIFICACAO DO AMBIENTE ACADEMICO
+
+document.querySelector(".welcome").insertAdjacentHTML(
+    "beforeend",
+    '<p style="color:#f87171; margin-top:10px;">' +
+    'Ambiente de demonstração - utilize dados fictícios.' +
+    '</p>'
+);
